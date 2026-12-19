@@ -12,7 +12,22 @@ This plugin connects your agent to [ReelFarm](https://reel.farm)'s hosted MCP se
 - Change any slide by asking: new text, a different photo, a slide added or removed.
 - Save designs as reusable formats.
 
-ReelFarm only creates slideshows. It doesn't post, schedule or connect to your social accounts, and it doesn't generate AI images or video.
+ReelFarm only creates slideshows. It doesn't post, schedule or connect to your social accounts, and it doesn't generate video. It makes AI images only when you ask for them.
+
+## Other AI models
+
+Your agent writes the slides and picks the photos. For the steps below, ReelFarm sends your request to another AI model, and that model writes or draws the result.
+
+| Step | AI model | Run by |
+| --- | --- | --- |
+| Designing or changing a format, including copying a post's design | Claude | Anthropic |
+| Writing or rewriting slide text, when your agent asks ReelFarm to write it | Claude | Anthropic |
+| Picking new topics for a format | Claude | Anthropic |
+| Choosing photo searches, when your agent leaves the photos to ReelFarm | Claude | Anthropic |
+| Drawing AI images, only when you ask for them | Gemini image models (Nano Banana) | Google |
+| Removing a photo's background | Bria's remove-background model | Replicate |
+
+Each model receives what its step works from: your text or description, and any post link or images you gave for that step.
 
 ## Setup
 
